@@ -1,0 +1,29 @@
+@startuml
+!include ../c4/C4_Deployment.puml
+
+Person(devops, "DevOps", "Запускает Terraform, управляет облачной инфраструктурой")
+
+Deployment_Node(cloud, "Yandex Cloud", "Облачный провайдер") {
+
+  Deployment_Node(vpc, "VPC-сеть", "yc_vpc_network", "Логическая сеть проекта\nСоздаётся и управляется Terraform") {
+
+    Deployment_Node(subnet, "Подсеть (subnet)", "yc_vpc_subnet", "Адресное пространство для VM\nСоздаётся Terraform") {
+
+      Deployment_Node(secgrp, "Security Group", "yc_vpc_security_group", "Правила входа/выхода\nСоздаётся Terraform")
+
+      Deployment_Node(vm, "VM: data-platform", "yandex_compute_instance", "Виртуальная машина под платформу данных\nСоздаётся Terraform") {
+
+        Deployment_Node(disk, "Boot диск", "yandex_compute_disk", "Системный диск VM\nСоздаётся Terraform")
+
+        Deployment_Node(pubip, "Публичный IP / NAT", "yandex_vpc_address", "Доступ по SSH и для сервисов\nСоздаётся Terraform")
+
+        Deployment_Node(services, "Сервисы платформы данных", "Linux services","Lakehouse / Query engine / Airflow / backend портала\nУстанавливаются вручную или через CI/CD,\nинфраструктура под них создаётся Terraform")
+      }
+    }
+  }
+}
+
+Rel(devops, vm, "Запускает terraform init/plan/apply,\nподключается по SSH", "CLI / SSH")
+
+@enduml
+

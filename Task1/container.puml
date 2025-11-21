@@ -1,0 +1,82 @@
+@startuml
+!include ../c4/C4_Container.puml
+
+
+Person(businessUser, "Бизнес-пользователь")
+
+System_Ext(partners, "Партнеры (фарма / оборудование / банки)")
+
+System_Boundary(bf20, "Будущее 2.0") {
+
+  Container(portal, "Портал самообслуживания", "Web", "Доступ к витринам и дата-продуктам")
+
+  Container(bi, "BI-платформа", "Power BI", "Дашборды и аналитика")
+
+  Container(lakehouse, "Data Lakehouse", "Object Storage + Table Format", "Данные доменов + витрины")
+
+  Container(compute, "Query Engine", "SQL / Dremio", "Запросы к витринам")
+
+  Container(ingestBatch, "Batch Ingestion", "Airflow", "Пакетная загрузка")
+
+  Container(ingestStream, "Streaming Ingestion", "Kafka", "Событийная загрузка")
+
+  Container(catalog, "Data Catalog", "DataHub", "Регистрация дата-продуктов")
+
+  Container(apiGw, "API Gateway", "Gateway", "Единая точка интеграции")
+
+
+  Container(medDomain, "Медицинский домен", "EMR/PACS", "Медицинские данные (кроме медкарт в витринах)")
+
+  Container(aiDomain, "Домен ИИ-сервисов", "Python", "Модели, обучение, скоринг")
+
+  Container(finDomain, "Финтех-домен", "Go/Java", "Финоперации, кредитные продукты")
+
+  Container(pharmaDomain, "Фармацевтический домен", "Custom Apps", "Лекарства, поставки, каталоги")
+
+  Container(deviceDomain, "Домен оборудования", "IoT/Telemetry", "Телеметрия медицинских устройств")
+
+  Container(clientDomain, "Клиентский домен", "CRM", "Клиентские данные")
+
+  Container(analyticsDomain, "Домен аналитики", "Lakehouse marts", "Дата-продукты и витрины по доменам")
+
+  Container(legacyDwh, "Legacy DWH", "SQL Server 2008", "Исторический источник, временный")
+
+}
+
+Rel(businessUser, portal, "Выбор витрин, отчеты")
+Rel(portal, compute, "Запросы")
+Rel(portal, catalog, "Поиск data products")
+
+Rel(bi, compute, "Запросы к витринам")
+Rel(compute, lakehouse, "Чтение/запись")
+
+Rel(legacyDwh, ingestBatch, "Выгрузки (временно)")
+Rel(medDomain, ingestBatch, "Batch данные")
+Rel(finDomain, ingestBatch, "Batch данные")
+Rel(pharmaDomain, ingestBatch, "Batch данные")
+Rel(clientDomain, ingestBatch, "Batch данные")
+Rel(ingestBatch, lakehouse, "Запись данных")
+Rel(lakehouse, analyticsDomain, "Обновление витрин")
+
+Rel(deviceDomain, ingestStream, "События устройств")
+Rel(finDomain, ingestStream, "События финопераций")
+Rel(medDomain, ingestStream, "Медицинские события")
+Rel(ingestStream, lakehouse, "Потоковые данные")
+
+Rel(medDomain, apiGw, "Запрос мед-рекомендации")
+Rel(apiGw, aiDomain, "Передача запроса мед-рекомендаций ИИ")
+Rel(aiDomain, apiGw, "Рекомендация ИИ")
+Rel(apiGw, medDomain, "Рекомендации ИИ")
+
+
+Rel(apiGw, medDomain, "API / события")
+Rel(apiGw, finDomain, "API / события")
+Rel(apiGw, pharmaDomain, "API интеграции")
+Rel(apiGw, deviceDomain, "API и телеметрия")
+Rel(partners, apiGw, "Внешние интеграции")
+
+Rel(catalog, lakehouse, "Регистрация таблиц")
+Rel(catalog, analyticsDomain, "Регистрация витрин")
+Rel(portal, bi, "Просмотр отчетов")
+
+@enduml

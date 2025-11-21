@@ -1,0 +1,111 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/27.0.5 Chrome/134.0.6998.205 Electron/35.3.0 Safari/537.36" version="27.0.5">
+  <diagram id="diagram1" name="DataFlowDomains">
+    <mxGraphModel dx="1665" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="medical" value="Медицинский домен" style="rounded=1;whiteSpace=wrap;fillColor=#d5e8d4;" parent="1" vertex="1">
+          <mxGeometry x="20" y="130" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" value="Домен ИИ-сервисов" style="rounded=1;whiteSpace=wrap;fillColor=#ffe6cc;" parent="1" vertex="1">
+          <mxGeometry x="40" y="540" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="equipment" value="Домен оборудования" style="rounded=1;whiteSpace=wrap;fillColor=#dae8fc;" parent="1" vertex="1">
+          <mxGeometry x="310" y="380" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="fintech" value="Финтех-домен" style="rounded=1;whiteSpace=wrap;fillColor=#f8cecc;" parent="1" vertex="1">
+          <mxGeometry x="890" y="70" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="pharma" value="Фармацевтический домен" style="rounded=1;whiteSpace=wrap;fillColor=#e1d5e7;" parent="1" vertex="1">
+          <mxGeometry x="984" y="275" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="Клиентский домен" style="rounded=1;whiteSpace=wrap;fillColor=#fff2cc;" parent="1" vertex="1">
+          <mxGeometry x="420" y="560" width="200" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="analytics" value="Домен аналитики" style="rounded=1;whiteSpace=wrap;fillColor=#cdeb8b;" parent="1" vertex="1">
+          <mxGeometry x="420" y="10" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="Агрегированные обезличенные данные&#xa;(без медкарт и исследований)" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="medical" target="analytics" edge="1">
+          <mxGeometry x="-0.0312" y="20" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="165" />
+              <mxPoint x="280" y="45" />
+            </Array>
+            <mxPoint as="offset" />
+            <mxPoint x="290" y="90" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2" value="Обезличенные данные&#xa;для ИИ-анализа" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;entryX=0.205;entryY=-0.029;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" target="ai" edge="1">
+          <mxGeometry x="-0.1091" y="-11" relative="1" as="geometry">
+            <mxPoint x="80" y="200" as="sourcePoint" />
+            <mxPoint x="81" y="530" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="80" y="340" />
+              <mxPoint x="81" y="340" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f3" value="Рекомендации ИИ" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.405;exitY=-0.057;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1">
+          <mxGeometry x="-0.5307" y="-2" relative="1" as="geometry">
+            <mxPoint x="137" y="200" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="138" y="294" />
+              <mxPoint x="137" y="294" />
+            </Array>
+            <mxPoint as="offset" />
+            <mxPoint x="138" y="540.01" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f4" value="Финансовые данные, транзакции" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;exitX=0.01;exitY=0.386;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="fintech" target="analytics" edge="1">
+          <mxGeometry x="0.1328" y="-14" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="892" y="95" />
+              <mxPoint x="766" y="95" />
+              <mxPoint x="766" y="45" />
+            </Array>
+            <mxPoint as="offset" />
+            <mxPoint x="886" y="95" as="sourcePoint" />
+            <mxPoint x="687.04" y="55.99000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f5" value="Клиенские данные пациентов" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;entryX=1;entryY=0.75;entryDx=0;entryDy=0;exitX=0.715;exitY=-0.029;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="client" edge="1">
+          <mxGeometry x="-0.3615" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="563" y="530" />
+              <mxPoint x="197" y="530" />
+            </Array>
+            <mxPoint x="1077" y="548" as="sourcePoint" />
+            <mxPoint x="197" y="200.5" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f6" value="Каталоги препаратов / поставки" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;" parent="1" source="pharma" edge="1">
+          <mxGeometry x="-0.2908" relative="1" as="geometry">
+            <mxPoint x="600" y="90" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f7" value="Телеметрия / диагностика устройств" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" parent="1" source="equipment" target="analytics" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="330" as="targetPoint" />
+            <Array as="points" />
+            <mxPoint x="360" y="435" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="avxyjbs0cAt7HQlDhMlx-1" value="Данные клиентов" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" target="fintech">
+          <mxGeometry x="-0.3835" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="500" />
+              <mxPoint x="1310" y="500" />
+              <mxPoint x="1310" y="105" />
+            </Array>
+            <mxPoint x="600" y="560" as="sourcePoint" />
+            <mxPoint x="1310" y="460" as="targetPoint" />
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
